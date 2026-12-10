@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+.coverage
+build/
+dist/
+*.egg-info/
+
+# User-created avatars and local data
+/sprites/
+/avatar-preview/
+*.blend
+*.blend[0-9]*
+*.glb
+*.gltf
+*.vrm
+state.json
+*.log
+*.zip
+
+/avatar-tools/

@@ -1,0 +1,35 @@
+name: Headless smoke check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0
+          python -m pip install -r requirements.txt
+      - name: Check source and run the headless smoke test
+        run: |
+          bash -n start-companion.sh
+          bash -n install-desktop.sh
+          python -m py_compile *.py tests/smoke.py
+          python tests/smoke.py
